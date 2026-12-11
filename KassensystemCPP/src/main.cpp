@@ -20,7 +20,7 @@
 #include "data/sqlite/repositories/SqliteFinancialReviewRepository.h";
 
 #include "data/config/PriceListLoader.h"
-#include "data/config/FinancialStateLoader.h"
+#include "data/config/RegisterConfigLoader.h"
 #include "data/sqlite/SqliteDatabase.h"
 
 #include "data/sqlite/storage/SyncManager.h"
@@ -56,7 +56,7 @@ int main(int argc, char* argv[])
 	// load read-only data
 	qDebug() << "-Reading config-";
 	const PriceList priceList = priceListLoader::read();
-	const registerFinancials::State financialStateBefore = financialStateLoader::read();
+	const double foreignShare = registerConfigLoader::read().foreignShare;
 	qDebug() << "";
 
 	// open database
@@ -90,7 +90,7 @@ int main(int argc, char* argv[])
 	BalanceService			baSer(repoBundle, log);
 	PaymentService			paSer(repoBundle, log);
 	PersonService			peSer(repoBundle, log);
-	ConsumptionService		coSer(peSer, repoBundle, priceList, log);
+	ConsumptionService		coSer(peSer, repoBundle, priceList, foreignShare, log);
 	ServiceBundle serviceBundle{ .consumptionService = coSer, .paymentService = paSer, .balanceService = baSer, .personService = peSer };
 
 	// domain testing

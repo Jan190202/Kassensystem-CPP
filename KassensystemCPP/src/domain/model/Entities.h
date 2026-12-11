@@ -184,7 +184,7 @@ namespace entry
 		RegisterDate dateBooked;
 		QDate dateAdded;
 		double amount;
-		double foreignShare = 0.85;
+		double foreignShare;
 
 		friend std::ostream& operator<<(std::ostream& out, const Debt& entry)
 		{
@@ -556,6 +556,25 @@ struct PriceList
 	}
 
 	friend QDebug operator<<(QDebug out, const PriceList& entry)
+	{
+		std::ostringstream oss;
+		oss << entry;
+		out.nospace() << QString::fromStdString(oss.str());
+		return out;
+	}
+};
+
+struct RegisterConfig
+{
+	double foreignShare;
+
+	friend std::ostream& operator<<(std::ostream& out, const RegisterConfig& entry)
+	{
+		out << "foreignShare: " << entry.foreignShare;
+		return out;
+	}
+
+	friend QDebug operator<<(QDebug out, const RegisterConfig& entry)
 	{
 		std::ostringstream oss;
 		oss << entry;

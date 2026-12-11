@@ -1,8 +1,8 @@
 #include "ConsumptionService.h"
 #include <QDebug>
 
-ConsumptionService::ConsumptionService(PersonService& personService, const RepositoryBundle& repoBundle, const PriceList& priceList, PendingChangeLog& log)
-	: personService(personService), consumptionRepo(repoBundle.consumptionRepo), debtRepo(repoBundle.debtRepo), personRepo(repoBundle.personRepo), priceList(priceList), log(log) {}
+ConsumptionService::ConsumptionService(PersonService& personService, const RepositoryBundle& repoBundle, const PriceList& priceList, double foreignShare, PendingChangeLog& log)
+	: personService(personService), consumptionRepo(repoBundle.consumptionRepo), debtRepo(repoBundle.debtRepo), personRepo(repoBundle.personRepo), priceList(priceList), foreignShare(foreignShare), log(log) {}
 
 void ConsumptionService::addConsumption(const request::Consumption& request)
 {
@@ -13,12 +13,13 @@ void ConsumptionService::addConsumption(const request::Consumption& request)
 	else person = result.value();
 
 	// add debt and consumption entry
-	entry::Debt dEntry{ 
-		.debtEntryID = 0, 
-		.person = person, 
-		.dateBooked = request.dateBooked, 
-		.dateAdded = QDate::currentDate(), 
-		.amount = amount
+	entry::Debt dEntry{
+		.debtEntryID = 0,
+		.person = person,
+		.dateBooked = request.dateBooked,
+		.dateAdded = QDate::currentDate(),
+		.amount = amount,
+		.foreignShare = this->foreignShare
 	};
 
 	int64_t dEntryID = debtRepo->addDebtEntry(dEntry);

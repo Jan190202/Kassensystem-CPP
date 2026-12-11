@@ -1,4 +1,4 @@
-#include "FinancialStateLoader.h"
+#include "RegisterConfigLoader.h"
 #include "JsonReader.h"
 
 #include <expected>
@@ -11,13 +11,13 @@
 #include <QJsonArray>
 #include <QDebug>
 
-namespace financialStateLoader
+namespace registerConfigLoader
 {
-	registerFinancials::State read()
+	RegisterConfig read()
 	{
-		std::string fileName = "FinancialsBefore.json";
+		std::string fileName = "RegisterConfig.json";
 
-		registerFinancials::State state{};
+		RegisterConfig config{};
 		const auto result = jsonReader::getQJsonObj(fileName);
 		
 		if (!result.has_value())
@@ -34,19 +34,15 @@ namespace financialStateLoader
 				break;
 
 			qDebug() << "Returning default object";
-			return state;
+			return config;
 			}
 			
 		QJsonObject jsonObj = result.value();
 
-		state.date			= QDate::fromString(jsonObj["date"].toString(), "dd.MM.yyyy");
-		state.savings		= jsonObj["savings"].toDouble();
-		state.cash			= jsonObj["cash"].toDouble();
-		state.foreignCash	= jsonObj["foreignCash"].toDouble();
-		state.ownCash = state.cash - state.foreignCash;
+		config.foreignShare	= jsonObj["foreignShare"].toDouble();
 		
-		qDebug() << state;
+		qDebug() << config;
 		
-		return state;
+		return config;
 	}
 }

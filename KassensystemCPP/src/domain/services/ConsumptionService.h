@@ -26,7 +26,7 @@ namespace validityError
 class ConsumptionService
 {
 public:
-	ConsumptionService(PersonService& personService, const RepositoryBundle& repoBundle, const PriceList& priceList, PendingChangeLog& log);
+	ConsumptionService(PersonService& personService, const RepositoryBundle& repoBundle, const PriceList& priceList, double foreignShare, PendingChangeLog& log);
 	void addConsumption(const request::Consumption& request);
 
 	std::expected<void,validityError::Code> isRequestValid(const request::Consumption& request) const;
@@ -38,5 +38,6 @@ private:
 	DebtRepository* debtRepo;
 	PersonRepository* personRepo;
 	const PriceList& priceList;
+	double foreignShare;
 	PendingChangeLog& log;
 };

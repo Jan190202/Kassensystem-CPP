@@ -19,7 +19,7 @@
 #include "data/sqlite/repositories/SqliteShareSettlementRepository.h"
 
 #include "data/config/PriceListLoader.h"
-#include "data/config/FinancialStateLoader.h"
+//#include "data/config/FinancialStateLoader.h"
 #include "data/sqlite/SqliteDatabase.h"
 
 #include "data/sqlite/storage/SyncManager.h"
