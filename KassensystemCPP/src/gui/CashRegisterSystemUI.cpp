@@ -119,14 +119,14 @@ void CashRegisterSystemUI::changeTab(TabIndex activeTab)
 
 
 	// apply button only controls the active tab
-	lowerButtons.btnApply->disconnect();
+	lowerButtons.btnApply->disconnect(nullptr, this, nullptr);
 	connect(lowerButtons.btnApply, &QPushButton::clicked, this, [=]()
 		{
 			tabs.at(activeTabNum)->apply();
 			refreshButtonBar();
 		});
 
-	tabs.at(activeTabNum)->disconnect();
+	tabs.at(activeTabNum)->disconnect(nullptr, this, nullptr);
 	connect(tabs.at(activeTabNum), &BaseTab::temporaryChangesExist, this, [=](bool doExist)
 		{
 			activeTabHasTemporaryChanges = doExist;
